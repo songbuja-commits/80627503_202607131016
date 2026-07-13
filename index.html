@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>넥스페이스 / NexPace</title>
+    
+    <!-- Tailwind CSS 4 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
+    <!-- Pretendard Web Font -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+    <style>
+        :root {
+            --primary: #E65C5C;
+            --secondary: #2B2D36;
+            --background: #F8F9FA;
+            --text: #212529;
+            --heading-size: 48px;
+            --body-size: 16px;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            font-size: var(--body-size);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--secondary);
+            letter-spacing: -0.02em;
+        }
+
+        .heading-hero {
+            font-size: 32px;
+            line-height: 1.3;
+        }
+
+        @media (min-width: 1024px) {
+            .heading-hero {
+                font-size: var(--heading-size);
+            }
+        }
+
+        .glass-header {
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+        }
+
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+        }
+
+        /* Mobile menu transition */
+        #mobile-menu {
+            transition: max-height 0.4s ease-in-out, opacity 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 400px;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+
+    <!-- 1. Header -->
+    <header class="fixed w-full top-0 z-50 glass-header border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <span class="font-extrabold text-2xl tracking-tight text-[#2B2D36]">Nex<span class="text-[#E65C5C]">Pace</span></span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#problem" class="text-gray-600 hover:text-[#E65C5C] font-medium transition-colors">문제와 해결</a>
+                    <a href="#how-it-works" class="text-gray-600 hover:text-[#E65C5C] font-medium transition-colors">제품 원리</a>
+                    <a href="#benefits" class="text-gray-600 hover:text-[#E65C5C] font-medium transition-colors">기대 효과</a>
+                </nav>
+
+                <!-- Desktop CTA -->
+                <div class="hidden md:flex">
+                    <a href="#cta" class="bg-[#2B2D36] text-white px-6 py-2.5 rounded-full font-semibold text-sm hover:bg-gray-800 transition-colors">얼리버드 신청</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="flex md:hidden items-center">
+                    <button id="hamburger-btn" class="text-gray-600 hover:text-[#2B2D36] focus:outline-none p-2">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden bg-white border-t border-gray-100 shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="#problem" class="mobile-link block px-3 py-3 text-base font-medium text-gray-700 hover:text-[#E65C5C] hover:bg-gray-50 rounded-md">문제와 해결</a>
+                <a href="#how-it-works" class="mobile-link block px-3 py-3 text-base font-medium text-gray-700 hover:text-[#E65C5C] hover:bg-gray-50 rounded-md">제품 원리</a>
+                <a href="#benefits" class="mobile-link block px-3 py-3 text-base font-medium text-gray-700 hover:text-[#E65C5C] hover:bg-gray-50 rounded-md">기대 효과</a>
+                <a href="#cta" class="mobile-link block px-3 py-3 mt-4 text-center text-base font-medium bg-[#2B2D36] text-white rounded-md">얼리버드 신청</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Hero -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-[#F8F9FA]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+                <!-- Copy -->
+                <div class="text-center lg:text-left z-10 order-2 lg:order-1">
+                    <h1 class="heading-hero font-bold text-[#2B2D36] mb-6 whitespace-pre-line">무너진 목의 균형,
+                    통증 완화부터 주름 케어까지 한 번에.</h1>
+                    <p class="text-lg lg:text-xl text-gray-600 mb-8 max-w-2xl mx-auto lg:mx-0 whitespace-pre-line">모니터 앞의 시간이 길어질수록 굳어지는 목. 
+                    인체공학적 거북목 보호대와 근적외선 LED 기술을 결합해, 
+                    일하는 동안 바른 자세와 피부 탄력을 동시에 되찾아드립니다.</p>
+                    <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+                        <a href="#cta" class="inline-flex justify-center items-center px-8 py-4 bg-[#E65C5C] text-white text-lg font-bold rounded-full hover:bg-red-500 transition-colors shadow-lg shadow-red-200">
+                            런칭 알림 혜택받기 (사전 신청)
+                        </a>
+                    </div>
+                </div>
+                <!-- Image -->
+                <div class="relative z-10 order-1 lg:order-2">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/3] lg:aspect-auto lg:h-[500px]">
+                        <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1200&q=80" alt="모던한 사무실 환경에서 일하는 직장인" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-gray-900/20 to-transparent"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Problem -->
+    <section id="problem" class="py-20 lg:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl lg:text-4xl font-bold mb-6 text-[#2B2D36]">현대인의 일상, 목은 늘 긴장 상태입니다.</h2>
+                <p class="text-lg text-gray-600">장시간의 PC와 스마트폰 사용은 우리에게 '거북목'이라는 훈장을 남겼습니다.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-[#F8F9FA] rounded-2xl p-8 card-hover border border-gray-100">
+                    <div class="w-14 h-14 bg-red-50 rounded-xl flex items-center justify-center mb-6 text-[#E65C5C]">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-[#2B2D36] mb-3">묵직한 통증</h3>
+                    <p class="text-gray-600">매일 저녁 느껴지는 뒷목의 뻐근함과 피로감.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-[#F8F9FA] rounded-2xl p-8 card-hover border border-gray-100">
+                    <div class="w-14 h-14 bg-red-50 rounded-xl flex items-center justify-center mb-6 text-[#E65C5C]">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-[#2B2D36] mb-3">무너진 핏</h3>
+                    <p class="text-gray-600">고개를 숙이는 습관으로 인해 점점 깊어지는 목주름.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-[#F8F9FA] rounded-2xl p-8 card-hover border border-gray-100">
+                    <div class="w-14 h-14 bg-red-50 rounded-xl flex items-center justify-center mb-6 text-[#E65C5C]">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-[#2B2D36] mb-3">시간의 부재</h3>
+                    <p class="text-gray-600">자세 교정 따로, 피부 관리 따로 할 여유가 없는 바쁜 일상.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Solution -->
+    <section class="py-20 lg:py-32 bg-[#F8F9FA]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="order-2 lg:order-1 relative rounded-3xl overflow-hidden shadow-xl aspect-square lg:aspect-auto lg:h-[600px]">
+                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1000&q=80" alt="바른 자세와 건강한 라이프스타일 렌더링" class="w-full h-full object-cover">
+                </div>
+                <div class="order-1 lg:order-2">
+                    <h2 class="text-3xl lg:text-4xl font-bold mb-6 text-[#2B2D36] leading-tight">물리적 지지와 빛의 테라피,<br>완벽한 듀얼 케어.</h2>
+                    <p class="text-lg text-gray-600 leading-relaxed whitespace-pre-line">단순히 목을 받치는 것을 넘어섰습니다. 
+                    가장 일상적인 공간에서, 일과 학업의 흐름을 끊지 않고 목의 건강과 아름다움을 동시에 관리하는 새로운 폼팩터를 제안합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Key Features -->
+    <section class="py-20 lg:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Feature 1 -->
+                <div class="p-6 rounded-2xl bg-white border border-gray-100 shadow-sm card-hover text-center lg:text-left">
+                    <h4 class="text-sm font-semibold text-[#E65C5C] tracking-wide uppercase mb-2">바른 C커브 유지</h4>
+                    <h3 class="text-xl font-bold text-[#2B2D36] mb-4">인체공학적 지지대</h3>
+                    <p class="text-gray-600 text-sm">무너진 목의 밸런스를 잡아주고 턱을 안정적으로 받쳐, 착용하는 즉시 이상적인 경추 자세를 유도합니다.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="p-6 rounded-2xl bg-white border border-gray-100 shadow-sm card-hover text-center lg:text-left">
+                    <h4 class="text-sm font-semibold text-[#E65C5C] tracking-wide uppercase mb-2">뻐근함 완화</h4>
+                    <h3 class="text-xl font-bold text-[#2B2D36] mb-4">고효율 근적외선 LED</h3>
+                    <p class="text-gray-600 text-sm">피부 속 깊숙이 도달하는 근적외선 파장이 뭉친 목 근육의 긴장 완화를 돕습니다.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="p-6 rounded-2xl bg-white border border-gray-100 shadow-sm card-hover text-center lg:text-left">
+                    <h4 class="text-sm font-semibold text-[#E65C5C] tracking-wide uppercase mb-2">넥라인 케어</h4>
+                    <h3 class="text-xl font-bold text-[#2B2D36] mb-4">탄력 및 주름 개선</h3>
+                    <p class="text-gray-600 text-sm">LED 테라피를 통해 깊어지는 목주름을 케어하며 잃어버린 피부 탄력을 관리합니다.</p>
+                </div>
+                <!-- Feature 4 -->
+                <div class="p-6 rounded-2xl bg-white border border-gray-100 shadow-sm card-hover text-center lg:text-left">
+                    <h4 class="text-sm font-semibold text-[#E65C5C] tracking-wide uppercase mb-2">모던 핏 디자인</h4>
+                    <h3 class="text-xl font-bold text-[#2B2D36] mb-4">일상에 스며드는 디자인</h3>
+                    <p class="text-gray-600 text-sm">사무실, 도서관, 카페 어디서든 부담 없이 착용할 수 있는 가볍고 미니멀한 디자인을 채택했습니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. How It Works -->
+    <section id="how-it-works" class="py-20 lg:py-32 bg-[#2B2D36] text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-4xl font-bold text-white mb-6">당신의 일상에 스며드는 3단계 사용법</h2>
+            </div>
+            
+            <div class="relative">
+                <!-- Connecting Line (Desktop) -->
+                <div class="hidden lg:block absolute top-1/2 left-0 w-full h-0.5 bg-gray-700 -translate-y-1/2 z-0"></div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 relative z-10">
+                    <!-- Step 1 -->
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-[#E65C5C] rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-6 shadow-lg shadow-red-900/50">1</div>
+                        <h3 class="text-2xl font-bold mb-4">착용하기</h3>
+                        <p class="text-gray-400">목에 가볍게 두른 뒤, 내 목 굵기에 맞게 핏을 조절합니다.</p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-[#E65C5C] rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-6 shadow-lg shadow-red-900/50">2</div>
+                        <h3 class="text-2xl font-bold mb-4">전원 켜기</h3>
+                        <p class="text-gray-400">원터치 버튼으로 근적외선 LED 테라피를 시작합니다.</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-[#E65C5C] rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-6 shadow-lg shadow-red-900/50">3</div>
+                        <h3 class="text-2xl font-bold mb-4">일상 집중</h3>
+                        <p class="text-gray-400">뻐근함 없이 바른 자세로 업무와 학업에 몰입합니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Target Customers -->
+    <section class="py-20 lg:py-32 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-3xl lg:text-4xl font-bold mb-10 text-[#2B2D36]">이런 분들께 추천합니다</h2>
+                    <ul class="space-y-6">
+                        <li class="flex items-start">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-red-100 flex items-center justify-center mt-1 mr-4">
+                                <svg class="w-4 h-4 text-[#E65C5C]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                            </span>
+                            <span class="text-lg text-gray-700">하루 8시간 이상 모니터를 응시하는 직장인</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-red-100 flex items-center justify-center mt-1 mr-4">
+                                <svg class="w-4 h-4 text-[#E65C5C]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                            </span>
+                            <span class="text-lg text-gray-700">책상에 오래 앉아 있어야 하는 수험생 및 학생</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-red-100 flex items-center justify-center mt-1 mr-4">
+                                <svg class="w-4 h-4 text-[#E65C5C]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                            </span>
+                            <span class="text-lg text-gray-700">스마트폰 사용으로 목과 어깨에 만성적인 뻐근함을 느끼는 분</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-red-100 flex items-center justify-center mt-1 mr-4">
+                                <svg class="w-4 h-4 text-[#E65C5C]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                            </span>
+                            <span class="text-lg text-gray-700">목 통증 완화와 넥라인(목주름) 뷰티 케어를 동시에 해결하고 싶은 분</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="relative rounded-3xl overflow-hidden shadow-lg h-80 lg:h-[500px]">
+                    <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1000&q=80" alt="노트북 앞에서 작업하는 현대인" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Benefits -->
+    <section id="benefits" class="relative py-24 lg:py-32 bg-gray-900">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1573164574397-dd250bc8a598?auto=format&fit=crop&w=1920&q=80" alt="바른 자세로 집중하는 모습" class="w-full h-full object-cover opacity-30">
+            <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/80 to-transparent"></div>
+        </div>
+        <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
+            <h2 class="text-3xl lg:text-4xl font-bold text-white mb-8">매일의 작은 습관이 만드는 큰 변화</h2>
+            <p class="text-xl text-gray-300 leading-relaxed whitespace-pre-line">바른 자세는 업무 집중도를 높이고, 관리된 넥라인은 자신감을 부여합니다.
+            따로 시간을 낼 필요 없이, 모니터 앞에서의 시간을 힐링의 시간으로 바꾸어 보세요.</p>
+        </div>
+    </section>
+
+    <!-- 9. CTA -->
+    <section id="cta" class="py-20 lg:py-32 bg-[#F8F9FA]">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-xl p-8 md:p-12 lg:p-16 border border-gray-100">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl lg:text-4xl font-bold text-[#2B2D36] mb-6">가장 먼저 바른 목의 편안함을 경험해 보세요.</h2>
+                    
+                    <!-- Trust & Status Copy -->
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-5 inline-block text-left mb-4">
+                        <p class="text-sm text-yellow-800 leading-relaxed">
+                            <span class="font-bold mr-1">⚠️</span>
+                            <strong class="font-bold">현재는 초기 검증 및 베타 테스팅 단계로, 첫 빌드 참여 멤버 및 얼리버드 참여자를 모집 중입니다.</strong><br>
+                            여러분의 소중한 피드백을 바탕으로 기능을 완벽히 고도화해 나갈 예정입니다.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <form id="earlybird-form" class="max-w-2xl mx-auto space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-2">이름 <span class="text-[#E65C5C]">*</span></label>
+                            <input type="text" id="name" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#E65C5C] focus:border-[#E65C5C] outline-none transition-colors" placeholder="홍길동">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">이메일 주소 <span class="text-[#E65C5C]">*</span></label>
+                            <input type="email" id="email" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#E65C5C] focus:border-[#E65C5C] outline-none transition-colors" placeholder="example@email.com">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="expectations" class="block text-sm font-medium text-gray-700 mb-2">제품에 기대하는 점 <span class="text-gray-400 font-normal">(선택)</span></label>
+                        <textarea id="expectations" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#E65C5C] focus:border-[#E65C5C] outline-none transition-colors resize-none" placeholder="어떤 기능이 가장 기대되시나요? 자유롭게 적어주세요."></textarea>
+                    </div>
+                    
+                    <div class="pt-4">
+                        <button type="submit" class="w-full flex justify-center py-4 px-8 border border-transparent rounded-xl shadow-sm text-lg font-bold text-white bg-[#E65C5C] hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#E65C5C] transition-colors">
+                            첫 빌드 멤버십 합류하기
+                        </button>
+                    </div>
+                    <p class="text-xs text-center text-gray-500 mt-4">신청 시 <button type="button" class="underline hover:text-gray-800" onclick="openModal('privacyModal')">개인정보처리방침</button>에 동의하는 것으로 간주합니다.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. Footer -->
+    <footer class="bg-[#2B2D36] py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0 text-center md:text-left">
+                    <span class="font-extrabold text-2xl tracking-tight text-white block mb-2">Nex<span class="text-[#E65C5C]">Pace</span></span>
+                    <p class="text-gray-400 text-sm">ⓒ 2024 NexPace. All rights reserved.<br><span class="text-gray-500 text-xs">(프로젝트 초기 준비 단계입니다)</span></p>
+                </div>
+                
+                <div class="flex flex-col items-center md:items-end space-y-4">
+                    <div class="flex space-x-6">
+                        <button type="button" onclick="openModal('termsModal')" class="text-sm text-gray-400 hover:text-white transition-colors">이용약관</button>
+                        <button type="button" onclick="openModal('privacyModal')" class="text-sm text-gray-400 hover:text-white transition-colors">개인정보처리방침</button>
+                    </div>
+                    <a href="mailto:contact@branddomain.com" class="text-sm text-gray-400 hover:text-white transition-colors">contact@branddomain.com</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Privacy Modal -->
+    <div id="privacyModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="closeModal('privacyModal')"></div>
+        <div class="relative bg-white rounded-2xl w-full max-w-lg p-8 shadow-2xl max-h-[80vh] flex flex-col">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-[#2B2D36]">개인정보처리방침 (초안)</h3>
+                <button onclick="closeModal('privacyModal')" class="text-gray-400 hover:text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="overflow-y-auto text-sm text-gray-600 flex-1 pr-2">
+                <p class="mb-2">본 개인정보처리방침은 NexPace(이하 '회사')가 제공하는 서비스의 초기 신청자 정보를 어떻게 수집, 이용, 보관 및 파기하는지에 대한 내용을 담고 있습니다.</p>
+                <p class="mb-2"><strong>1. 수집하는 개인정보 항목:</strong> 이름, 이메일 주소</p>
+                <p class="mb-2"><strong>2. 수집 및 이용 목적:</strong> 제품 런칭 알림, 얼리버드 혜택 안내, 베타 테스터 선정 및 관련 공지</p>
+                <p class="mb-2"><strong>3. 보유 및 이용 기간:</strong> 제품 정식 런칭 후 6개월까지 보관하며, 이후 지체 없이 파기합니다.</p>
+                <p>본 방침은 프로젝트 초기 단계의 초안이며, 추후 정식 서비스 런칭 시 관계 법령에 따라 구체화될 예정입니다.</p>
+            </div>
+            <div class="mt-6 text-center">
+                <button onclick="closeModal('privacyModal')" class="bg-[#2B2D36] text-white px-6 py-2 rounded-lg font-medium hover:bg-gray-800">확인</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms Modal -->
+    <div id="termsModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="closeModal('termsModal')"></div>
+        <div class="relative bg-white rounded-2xl w-full max-w-lg p-8 shadow-2xl max-h-[80vh] flex flex-col">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-[#2B2D36]">이용약관</h3>
+                <button onclick="closeModal('termsModal')" class="text-gray-400 hover:text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="overflow-y-auto text-sm text-gray-600 flex-1 pr-2">
+                <p class="mb-2">현재 NexPace는 프로젝트 초기 준비 단계로, 정식 서비스 약관은 추후 제품 런칭 시 제공될 예정입니다.</p>
+                <p>얼리버드 신청을 통해 등록해주신 분들께는 가장 먼저 상세한 안내를 드리도록 하겠습니다.</p>
+            </div>
+            <div class="mt-6 text-center">
+                <button onclick="closeModal('termsModal')" class="bg-[#2B2D36] text-white px-6 py-2 rounded-lg font-medium hover:bg-gray-800">확인</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile Menu Toggle
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('open');
+        }
+
+        hamburgerBtn.addEventListener('click', toggleMenu);
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+            });
+        });
+
+        // Form Submission
+        const form = document.getElementById('earlybird-form');
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            // In a real scenario, this data would be sent via fetch/XHR.
+            alert(`${name}님, 첫 빌드 멤버십(얼리버드) 사전 신청이 성공적으로 완료되었습니다!\n남겨주신 이메일로 가장 먼저 소식을 전해드리겠습니다.`);
+            form.reset();
+        });
+
+        // Modal Logic
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+    </script>
+</body>
+</html>
